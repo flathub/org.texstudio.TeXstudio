@@ -6,7 +6,7 @@
 
 Requires either TeX Live being installed on the system from your distribution's repositories or the TeX Live Flatpak which you can install by running
 
-`flatpak install flathub org.freedesktop.Sdk.Extension.texlive//25.08`
+`flatpak install flathub org.freedesktop.Sdk.Extension.texlive//26.08`
 
 ## Reporting bugs
 
