@@ -1,6 +1,6 @@
 app-id: org.texstudio.TeXstudio
 runtime: org.kde.Platform
-runtime-version: '6.11'
+runtime-version: '6.12'
 sdk: org.kde.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.openjdk
@@ -9,7 +9,7 @@ add-extensions:
     directory: texlive
     subdirectories: true
     autodelete: true
-    version: '25.08'
+    version: '26.08'
     no-autodownload: true
 command: texstudio.sh
 rename-icon: texstudio
@@ -53,8 +53,8 @@ modules:
       - -DENABLE_GPGME=OFF
     sources:
       - type: archive
-        url: https://poppler.freedesktop.org/poppler-26.11.0.tar.xz
-        sha256: 41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb
+        url: https://poppler.freedesktop.org/poppler-26.12.0.tar.xz
+        sha256: 1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024
         x-checker-data:
           type: anitya
           project-id: 3686
@@ -82,8 +82,8 @@ modules:
           - ./b2 -j $FLATPAK_BUILDER_N_JOBS install
         sources:
           - type: archive
-            url: https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.gz
-            sha256: c4a3b310ddd2472416e091067166b0713be97c63f38c212c484ada022fd296ce
+            url: https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz
+            sha256: 63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2
             x-checker-data:
               type: anitya
               project-id: 6845
@@ -119,8 +119,8 @@ modules:
       - type: archive
         only-arches:
           - x86_64
-        url: https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
-        sha256: c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8
+        url: https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz
+        sha256: b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac
         x-checker-data:
           type: anitya
           project-id: 2589
@@ -128,8 +128,8 @@ modules:
       - type: archive
         only-arches:
           - aarch64
-        url: https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-arm64.tar.gz
-        sha256: c692f3d78a415741bbbac4cdbbbe26fa7edca1f43d2301b982fbf4009cc8cf7f
+        url: https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-arm64.tar.gz
+        sha256: 715e5137b7594c243c4f5462ebae6d62d9d3f5bfa826f4ae833ade5e40a07052
         x-checker-data:
           type: anitya
           project-id: 2589
@@ -150,7 +150,6 @@ modules:
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$
-          is-main-source: true
       - type: file
         path: changelog2metainfo.sh
       - type: file
@@ -164,7 +163,7 @@ modules:
           - sed -zi "s|</description>[[:space:]]*<launchable|<p>Requires either TeX
             Live being installed on the system from your distribution's repositories
             or the TeX Live Flatpak which you can install by running 'flatpak install
-            flathub org\.freedesktop\.Sdk\.Extension\.texlive//25\.08'</p></description><launchable|"
+            flathub org\.freedesktop\.Sdk\.Extension\.texlive//26\.08'</p></description><launchable|"
             utilities/texstudio.metainfo.xml
     build-commands:
       - install -Dm755 -t ${FLATPAK_DEST}/bin/ ./texstudio.sh
